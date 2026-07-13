@@ -53,6 +53,6 @@ async def get_revenue_summary(
     result = await calculate_total_revenue(property_id, tenant_id, month=month, year=year)
 
     serializable = {**result, "total": str(result["total"])}
-    await redis_client.setex(cache_key, CACHE_TTL_SECONDS, json.dumps(serializable))
+    await redis_client.set(cache_key, json.dumps(serializable), ex=CACHE_TTL_SECONDS)
 
     return result
