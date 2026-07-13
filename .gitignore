@@ -13,3 +13,6 @@ venv/
 .playwright-mcp/
 /sunset-march.png
 /ocean-march.png
+
+# Personal prep notes, not part of the deliverable
+/LOOM_SCRIPT.md
