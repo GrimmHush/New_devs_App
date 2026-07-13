@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Environment
+.env.local
+
+# Local debugging artifacts (browser traces, demo screenshots)
+.playwright-mcp/
+/sunset-march.png
+/ocean-march.png
