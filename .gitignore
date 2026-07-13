@@ -8,3 +8,8 @@ venv/
 
 # Environment
 .env.local
+
+# Local debugging artifacts (browser traces, demo screenshots)
+.playwright-mcp/
+/sunset-march.png
+/ocean-march.png
