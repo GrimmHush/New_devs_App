@@ -33,13 +33,15 @@ _REVENUE_QUERY = """
      AND p.tenant_id = r.tenant_id
     WHERE r.property_id = :property_id
       AND r.tenant_id = :tenant_id
+      -- CAST(...) rather than '::timestamp': SQLAlchemy's text() treats ':' as the
+      -- start of a bind parameter and misparses the Postgres cast operator.
       AND (
-            :start_date::timestamp IS NULL
-            OR (r.check_in_date AT TIME ZONE p.timezone) >= :start_date::timestamp
+            CAST(:start_date AS timestamp) IS NULL
+            OR (r.check_in_date AT TIME ZONE p.timezone) >= CAST(:start_date AS timestamp)
           )
       AND (
-            :end_date::timestamp IS NULL
-            OR (r.check_in_date AT TIME ZONE p.timezone) < :end_date::timestamp
+            CAST(:end_date AS timestamp) IS NULL
+            OR (r.check_in_date AT TIME ZONE p.timezone) < CAST(:end_date AS timestamp)
           )
 """
 
