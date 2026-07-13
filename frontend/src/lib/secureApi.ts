@@ -1457,6 +1457,13 @@ export class SecureAPIClient {
    * the client, so there is no header here that could be used to request
    * another tenant's data.
    */
+  /** Properties owned by the caller's tenant, resolved server-side from the token. */
+  async getDashboardProperties() {
+    return this.request<{ properties: Array<{ id: string; name: string; timezone: string }> }>(
+      '/api/v1/dashboard/properties'
+    );
+  }
+
   async getDashboardSummary(propertyId: string, options?: { month?: number; year?: number }) {
     const queryParams = new URLSearchParams({ property_id: propertyId });
     if (options?.month && options?.year) {
